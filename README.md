@@ -1,0 +1,38 @@
+# Travel Restrictions
+
+A Minecraft 26.4.1 mod for **Fabric** and **NeoForge**, built from one codebase with
+[Architectury](https://docs.architectury.dev/) (build tooling only: players don't need Architectury API).
+
+**Status:** project skeleton. It builds and loads on both loaders but doesn't change the game yet.
+
+## Requirements
+- JDK 25 (Eclipse Temurin)
+
+## Layout
+- `common/`: the mod itself. Plain Minecraft code only.
+- `fabric/`: the Fabric entrypoint, `fabric.mod.json` and the game tests.
+- `neoforge/`: the NeoForge entrypoint and `META-INF/neoforge.mods.toml`.
+
+## Build & run
+```
+./gradlew build releaseJars    # release jars, staged in build/release:
+                               #   travelrestrictions_<MC version>_fabric_<version>.jar
+                               #   travelrestrictions_<MC version>_neoforge_<version>.jar
+./gradlew :fabric:runClient    # launch Minecraft with the mod on Fabric
+./gradlew :neoforge:runClient  # ... or on NeoForge
+./gradlew :fabric:runServer    # dedicated dev server (also :neoforge:runServer)
+./gradlew :fabric:runGametest  # headless check that the mod loads and its game tests pass
+```
+
+Versions (Minecraft, Fabric Loader, Fabric API, NeoForge, Architectury Loom) live in `gradle.properties`.
+On a Minecraft update, check https://docs.architectury.dev/api/getting-started/setup/ for the matching
+Loom and plugin versions.
+
+## Releasing
+CI (`.github/workflows/travelrestrictions.yml`) builds and checks both jars on every push and pull request that
+touches the mod. To release, bump `mod_version` in `gradle.properties`, add a `## <version>` section to
+`CHANGELOG.md`, and push to `main`: CI publishes the jars to
+[scryhat-mc-mods](https://github.com/ScryHat/scryhat-mc-mods) and updates its READMEs and `mod.json` there
+(`.github/catalog.py`), creating the mod's page on the first release. Pushes that don't bump the version publish
+nothing, and neither does `0.0.0`, the placeholder until the first release. Publishing needs the
+`SCRYHAT_MODS_TOKEN` secret, a token with Contents write on scryhat-mc-mods only.

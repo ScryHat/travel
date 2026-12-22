@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "travelrestrictions",
+	"version": "${version}",
+	"name": "Travel Restrictions",
+	"description": "Restricts how players can travel.",
+	"authors": [
+		"ScryHat"
+	],
+	"contact": {
+		"homepage": "https://github.com/ScryHat/travel-restrictions",
+		"sources": "https://github.com/ScryHat/travel-restrictions"
+	},
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.scryhat.travelrestrictions.fabric.TravelRestrictionsFabric"
+		],
+		"fabric-gametest": [
+			"com.scryhat.travelrestrictions.fabric.gametest.LoadGameTests"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=${fabric_loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=${java_version}",
+		"fabric-api": ">=${fabric_api_version}"
+	}
+}

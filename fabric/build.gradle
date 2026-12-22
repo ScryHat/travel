@@ -1,0 +1,84 @@
+plugins {
+	id 'com.gradleup.shadow'
+}
+
+architectury {
+	platformSetupLoomIde()
+	fabric()
+}
+
+loom {
+	runs {
+		// Headless server that loads the mod (datapacks, command tree included), runs the game tests and exits.
+		// Fails if the mod breaks server startup, e.g. a command Minecraft can't register. No world or EULA needed.
+		gametest {
+			server()
+			name "Game Test"
+			property "fabric-api.gametest"
+			property "fabric-api.gametest.report-file", "${project.layout.buildDirectory.get()}/gametest/report.xml"
+			runDir "build/gametest"
+		}
+	}
+}
+
+configurations {
+	common {
+		canBeResolved = true
+		canBeConsumed = false
+	}
+	compileClasspath.extendsFrom common
+	runtimeClasspath.extendsFrom common
+	developmentFabric.extendsFrom common
+
+	// Bundled into the release jar by the Shadow plugin.
+	shadowBundle {
+		canBeResolved = true
+		canBeConsumed = false
+	}
+}
+
+dependencies {
+	implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+
+	common(project(path: ':common')) { transitive = false }
+	shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
+}
+
+processResources {
+	def props = [version: project.version, minecraft_version: rootProject.minecraft_version,
+			fabric_loader_version: rootProject.fabric_loader_version,
+			fabric_api_version: rootProject.fabric_api_version, java_version: rootProject.java_version]
+	inputs.properties props
+
+	filesMatching('fabric.mod.json') {
+		expand props
+	}
+}
+
+// Minecraft is not obfuscated, so there is no remapJar: the shaded jar (common bundled in) is the one that ships.
+jar {
+	archiveClassifier = 'dev'
+}
+
+shadowJar {
+	configurations = [project.configurations.shadowBundle]
+	archiveFileName = "${rootProject.releaseName('fabric')}.jar"
+}
+
+sourcesJar {
+	archiveFileName = "${rootProject.releaseName('fabric')}-sources.jar"
+}
+
+assemble.dependsOn shadowJar
+
+configurations {
+	apiElements {
+		outgoing.artifacts.clear()
+		outgoing.artifact(shadowJar)
+	}
+	runtimeElements {
+		outgoing.artifacts.clear()
+		outgoing.artifact(shadowJar)
+	}
+}

@@ -1,0 +1,18 @@
+pluginManagement {
+	repositories {
+		maven { url = 'https://maven.fabricmc.net/' }
+		maven { url = 'https://maven.architectury.dev/' }
+		maven { url = 'https://maven.neoforged.net/releases' }
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+// Should match your modid
+rootProject.name = 'travelrestrictions'
+
+// Architectury layout: the mod itself lives in common/; fabric/ and neoforge/ hold the little that differs per
+// loader (entrypoints, events, metadata) and each build one release jar.
+include 'common'
+include 'fabric'
+include 'neoforge'
