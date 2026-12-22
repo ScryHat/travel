@@ -18,6 +18,13 @@ loom {
 			property "fabric-api.gametest.report-file", "${project.layout.buildDirectory.get()}/gametest/report.xml"
 			runDir "build/gametest"
 		}
+		// Opens a real client, joins a new world, runs the client game tests and exits. Needs a display, so not in CI.
+		clientGametest {
+			client()
+			name "Client Game Test"
+			property "fabric.client.gametest"
+			runDir "build/clientGametest"
+		}
 	}
 }
 

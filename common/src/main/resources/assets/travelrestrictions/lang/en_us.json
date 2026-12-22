@@ -1,0 +1,8 @@
+{
+	"gamerule.travelrestrictions.elytra_rockets": "Firework rockets boost Elytra",
+	"gamerule.travelrestrictions.elytra_rockets.description": "If off, firework rockets do nothing while gliding.",
+	"gamerule.travelrestrictions.elytra_riptide": "Riptide works with Elytra",
+	"gamerule.travelrestrictions.elytra_riptide.description": "If off, riptide tridents do nothing while wearing an Elytra.",
+	"gamerule.travelrestrictions.elytra_wind_charges": "Wind charges work while gliding",
+	"gamerule.travelrestrictions.elytra_wind_charges.description": "If off, wind charges can't be thrown while gliding."
+}

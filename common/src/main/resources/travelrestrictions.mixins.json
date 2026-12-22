@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.scryhat.travelrestrictions.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"FireworkRocketItemMixin",
+		"MinecraftServerMixin",
+		"TridentItemMixin",
+		"WindChargeItemMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

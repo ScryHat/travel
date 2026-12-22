@@ -17,10 +17,20 @@
 		"main": [
 			"com.scryhat.travelrestrictions.fabric.TravelRestrictionsFabric"
 		],
+		"client": [
+			"com.scryhat.travelrestrictions.fabric.TravelRestrictionsFabricClient"
+		],
 		"fabric-gametest": [
-			"com.scryhat.travelrestrictions.fabric.gametest.LoadGameTests"
+			"com.scryhat.travelrestrictions.fabric.gametest.LoadGameTests",
+			"com.scryhat.travelrestrictions.fabric.gametest.ElytraGameTests"
+		],
+		"fabric-client-gametest": [
+			"com.scryhat.travelrestrictions.fabric.gametest.ElytraClientGameTests"
 		]
 	},
+	"mixins": [
+		"travelrestrictions.mixins.json"
+	],
 	"depends": {
 		"fabricloader": ">=${fabric_loader_version}",
 		"minecraft": "~${minecraft_version}",

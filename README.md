@@ -3,7 +3,17 @@
 A Minecraft 26.4.1 mod for **Fabric** and **NeoForge**, built from one codebase with
 [Architectury](https://docs.architectury.dev/) (build tooling only: players don't need Architectury API).
 
-**Status:** project skeleton. It builds and loads on both loaders but doesn't change the game yet.
+## What it changes
+By default, Elytra can't be boosted with firework rockets. Each way to speed up Elytra flight is a game rule, set per
+world when creating it or with `/gamerule`:
+
+| Game rule | Default | When `false` |
+|---|---|---|
+| `travelrestrictions:elytra_rockets` | `false` | Firework rockets do nothing while gliding, and aren't used up. |
+| `travelrestrictions:elytra_riptide` | `true` | Riptide tridents do nothing while wearing an Elytra. |
+| `travelrestrictions:elytra_wind_charges` | `true` | Wind charges can't be thrown while gliding. |
+
+Players need the mod on their client too: the server can't stop an unmodded client from using riptide.
 
 ## Requirements
 - JDK 25 (Eclipse Temurin)
@@ -22,6 +32,7 @@ A Minecraft 26.4.1 mod for **Fabric** and **NeoForge**, built from one codebase 
 ./gradlew :neoforge:runClient  # ... or on NeoForge
 ./gradlew :fabric:runServer    # dedicated dev server (also :neoforge:runServer)
 ./gradlew :fabric:runGametest  # headless check that the mod loads and its game tests pass
+./gradlew :fabric:runClientGametest  # opens a client to check it receives the server's game rules
 ```
 
 Versions (Minecraft, Fabric Loader, Fabric API, NeoForge, Architectury Loom) live in `gradle.properties`.

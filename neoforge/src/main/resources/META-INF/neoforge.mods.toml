@@ -13,6 +13,9 @@ description = '''
 Restricts how players can travel.
 '''
 
+[[mixins]]
+config = "travelrestrictions.mixins.json"
+
 [[dependencies.travelrestrictions]]
 modId = "neoforge"
 type = "required"
