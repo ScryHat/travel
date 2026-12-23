@@ -2,6 +2,7 @@ package com.scryhat.travelrestrictions.neoforge;
 
 import com.scryhat.travelrestrictions.ElytraRules;
 import com.scryhat.travelrestrictions.ElytraRulesPayload;
+import com.scryhat.travelrestrictions.NetherPortals;
 import com.scryhat.travelrestrictions.TravelRestrictions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,7 +20,10 @@ public final class TravelRestrictionsNeoForge {
 	public TravelRestrictionsNeoForge(IEventBus modBus) {
 		TravelRestrictions.init();
 		modBus.addListener((RegisterEvent event) -> event.register(Registries.GAME_RULE,
-				helper -> ElytraRules.register(helper::register)));
+				helper -> {
+					ElytraRules.register(helper::register);
+					NetherPortals.register(helper::register);
+				}));
 
 		// Optional, like on Fabric: a client or server without the mod can still connect.
 		modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1").optional()

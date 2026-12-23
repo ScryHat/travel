@@ -13,7 +13,16 @@ world when creating it or with `/gamerule`:
 | `travelrestrictions:elytra_riptide` | `true` | Riptide tridents do nothing while wearing an Elytra. |
 | `travelrestrictions:elytra_wind_charges` | `true` | Wind charges can't be thrown while gliding. |
 
-Players need the mod on their client too: the server can't stop an unmodded client from using riptide.
+Nether portals can only be lit by repairing ruined portals, and their exits never move:
+
+| Game rule | Default | When `false` |
+|---|---|---|
+| `travelrestrictions:nether_portals_anywhere` | `false` | Nether portals can only be lit in a ruined portal's original frame, in either dimension: same place and size, with crying obsidian replaced. The game still creates exit portals, and those can be relit where they were. Players near a frame that doesn't light see a message above the hotbar. |
+| `travelrestrictions:nether_exits_move` | `false` | The first exit of an Overworld portal, or of a Nether ruined portal, is saved. If it's destroyed, using the portal rebuilds it there, replacing any blocks in the way (they drop as items). |
+
+The first time each ruined portal is lit, it opens with harmless lightning, soul flames and a burst from the portal.
+
+For the Elytra rules, players need the mod on their client too: the server can't stop an unmodded client from using riptide.
 
 ## Requirements
 - JDK 25 (Eclipse Temurin)
