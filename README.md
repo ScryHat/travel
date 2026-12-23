@@ -22,7 +22,8 @@ Nether portals can only be lit by repairing ruined portals, and their exits neve
 
 The first time each ruined portal is lit, it opens with harmless lightning, soul flames and a burst from the portal.
 
-For the Elytra rules, players need the mod on their client too: the server can't stop an unmodded client from using riptide.
+Players need the mod on their client too. On Fabric they can't join without it: Fabric turns away clients that don't know
+a game rule the server has. On NeoForge they can, but the server can't stop an unmodded client from using riptide.
 
 ## Requirements
 - JDK 25 (Eclipse Temurin)
