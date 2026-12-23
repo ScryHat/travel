@@ -38,7 +38,7 @@ public final class ElytraRules {
 	private ElytraRules() {
 	}
 
-	private static GameRule<Boolean> rule(boolean defaultValue) {
+	static GameRule<Boolean> rule(boolean defaultValue) {
 		return new GameRule<>(GameRuleCategory.PLAYER, GameRuleType.BOOL, BooleanArgument.INSTANCE,
 				GameRuleTypeVisitor::visitBoolean, Codec.BOOL, value -> value ? 1 : 0, defaultValue,
 				FeatureFlagSet.of());

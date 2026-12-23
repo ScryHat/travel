@@ -22,7 +22,8 @@
 		],
 		"fabric-gametest": [
 			"com.scryhat.travelrestrictions.fabric.gametest.LoadGameTests",
-			"com.scryhat.travelrestrictions.fabric.gametest.ElytraGameTests"
+			"com.scryhat.travelrestrictions.fabric.gametest.ElytraGameTests",
+			"com.scryhat.travelrestrictions.fabric.gametest.NetherPortalGameTests"
 		],
 		"fabric-client-gametest": [
 			"com.scryhat.travelrestrictions.fabric.gametest.ElytraClientGameTests"

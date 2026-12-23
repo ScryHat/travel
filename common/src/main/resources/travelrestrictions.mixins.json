@@ -5,6 +5,11 @@
 	"mixins": [
 		"FireworkRocketItemMixin",
 		"MinecraftServerMixin",
+		"NetherPortalBlockMixin",
+		"PortalShapeAccessor",
+		"PortalShapeMixin",
+		"ServerLevelMixin",
+		"TemplateStructurePieceAccessor",
 		"TridentItemMixin",
 		"WindChargeItemMixin"
 	],

@@ -114,7 +114,7 @@ public class ElytraGameTests {
 	}
 
 	/** Game rules are shared by all tests, so the check has to finish, and the rule be put back, within the tick. */
-	private static void withRule(GameTestHelper helper, GameRule<Boolean> rule, boolean value, Runnable check) {
+	static void withRule(GameTestHelper helper, GameRule<Boolean> rule, boolean value, Runnable check) {
 		MinecraftServer server = helper.getLevel().getServer();
 		boolean before = helper.getLevel().getGameRules().get(rule);
 		helper.getLevel().getGameRules().set(rule, value, server);
