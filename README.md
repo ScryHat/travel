@@ -1,4 +1,4 @@
-# Travel Rework
+# Travel
 
 A Minecraft 26.4.1 mod for **Fabric** and **NeoForge**, built from one codebase with
 [Architectury](https://docs.architectury.dev/) (build tooling only: players don't need Architectury API).
@@ -12,16 +12,16 @@ world when creating it or with `/gamerule`:
 
 | Game rule | Default | When `false` |
 |---|---|---|
-| `travelrework:elytra_rockets` | `false` | Firework rockets do nothing while gliding, and aren't used up. |
-| `travelrework:elytra_riptide` | `true` | Riptide tridents do nothing while wearing an Elytra. |
-| `travelrework:elytra_wind_charges` | `true` | Wind charges can't be thrown while gliding. |
+| `travel:elytra_rockets` | `false` | Firework rockets do nothing while gliding, and aren't used up. |
+| `travel:elytra_riptide` | `true` | Riptide tridents do nothing while wearing an Elytra. |
+| `travel:elytra_wind_charges` | `true` | Wind charges can't be thrown while gliding. |
 
 Nether portals can only be lit by repairing ruined portals, and their exits never move:
 
 | Game rule | Default | When `false` |
 |---|---|---|
-| `travelrework:nether_portals_anywhere` | `false` | Nether portals can only be lit in a ruined portal's original frame, in either dimension: same place and size, with crying obsidian replaced. The game still creates exit portals, and those can be relit where they were. Players near a frame that doesn't light see a message above the hotbar. |
-| `travelrework:nether_exits_move` | `false` | The first exit of an Overworld portal, or of a Nether ruined portal, is saved. If it's destroyed, using the portal rebuilds it there, replacing any blocks in the way (they drop as items). |
+| `travel:nether_portals_anywhere` | `false` | Nether portals can only be lit in a ruined portal's original frame, in either dimension: same place and size, with crying obsidian replaced. The game still creates exit portals, and those can be relit where they were. Players near a frame that doesn't light see a message above the hotbar. |
+| `travel:nether_exits_move` | `false` | The first exit of an Overworld portal, or of a Nether ruined portal, is saved. If it's destroyed, using the portal rebuilds it there, replacing any blocks in the way (they drop as items). |
 
 The first time each ruined portal is lit, it opens with harmless lightning, soul flames and a burst from the portal.
 
@@ -39,8 +39,8 @@ a game rule the server has. On NeoForge they can, but the server can't stop an u
 ## Build & run
 ```
 ./gradlew build releaseJars    # release jars, staged in build/release:
-                               #   travelrework_<MC version>_fabric_<version>.jar
-                               #   travelrework_<MC version>_neoforge_<version>.jar
+                               #   travel_<MC version>_fabric_<version>.jar
+                               #   travel_<MC version>_neoforge_<version>.jar
 ./gradlew :fabric:runClient    # launch Minecraft with the mod on Fabric
 ./gradlew :neoforge:runClient  # ... or on NeoForge
 ./gradlew :fabric:runServer    # dedicated dev server (also :neoforge:runServer)
@@ -53,7 +53,7 @@ On a Minecraft update, check https://docs.architectury.dev/api/getting-started/s
 Loom and plugin versions.
 
 ## Releasing
-CI (`.github/workflows/travelrework.yml`) builds and checks both jars on every push and pull request that
+CI (`.github/workflows/travel.yml`) builds and checks both jars on every push and pull request that
 touches the mod. To release, bump `mod_version` in `gradle.properties`, add a `## <version>` section to
 `CHANGELOG.md`, and push to `main`: CI publishes the jars to
 [scryhat-mc-mods](https://github.com/ScryHat/scryhat-mc-mods) and updates its READMEs and `mod.json` there

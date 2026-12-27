@@ -1,29 +1,29 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
 license = "All-Rights-Reserved"
-issueTrackerURL = "https://github.com/ScryHat/travel-rework/issues"
+issueTrackerURL = "https://github.com/ScryHat/travel/issues"
 
 [[mods]]
-modId = "travelrework"
+modId = "travel"
 version = "${version}"
-displayName = "Travel Rework"
+displayName = "Travel"
 authors = "ScryHat"
-displayURL = "https://github.com/ScryHat/travel-rework"
+displayURL = "https://github.com/ScryHat/travel"
 description = '''
 Reworks how players travel, with a game rule for each change.
 '''
 
 [[mixins]]
-config = "travelrework.mixins.json"
+config = "travel.mixins.json"
 
-[[dependencies.travelrework]]
+[[dependencies.travel]]
 modId = "neoforge"
 type = "required"
 versionRange = "[${neoforge_version},)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.travelrework]]
+[[dependencies.travel]]
 modId = "minecraft"
 type = "required"
 versionRange = "[${minecraft_version},26.5)"

@@ -10,13 +10,13 @@ import catalog
 ROOT_README = "| Mod | What it does | Minecraft | Loaders | Latest |\n|---|---|---|---|---|\n"
 
 # Shaped like scryhat-mc-mods as it stands: an older release, in the hand-written format.
-OLD_MOD_README = """# Travel Rework (`travelrework`)
+OLD_MOD_README = """# Travel (`travel`)
 
 ## Downloads
 
 | Minecraft | Mod version | Fabric | NeoForge | Changes |
 |---|---|---|---|---|
-| 1.0 | 0.0 (latest) | [jar](1.0/travelrework_1.0_fabric_0.0.jar) | none | [1.0/](1.0/README.md) |
+| 1.0 | 0.0 (latest) | [jar](1.0/travel_1.0_fabric_0.0.jar) | none | [1.0/](1.0/README.md) |
 
 ## What it does
 Hand-written text that must survive.
@@ -41,9 +41,9 @@ class CatalogTest(unittest.TestCase):
 
     def test_existing_catalog(self):
         (self.mod / "1.0").mkdir(parents=True)
-        (self.mod / "1.0" / "travelrework_1.0_fabric_0.0.jar").write_bytes(b"old")
+        (self.mod / "1.0" / "travel_1.0_fabric_0.0.jar").write_bytes(b"old")
         (self.mod / "README.md").write_text(OLD_MOD_README)
-        (self.mod / "mod.json").write_text(json.dumps({"name": "Travel Rework", "requirements": {"1.0": {}}}))
+        (self.mod / "mod.json").write_text(json.dumps({"name": "Travel", "requirements": {"1.0": {}}}))
         self.assertFalse(catalog.published(self.root, self.props, self.jars))
 
         catalog.publish(self.root, self.props, self.jars)

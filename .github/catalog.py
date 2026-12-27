@@ -2,7 +2,7 @@
 
 Without arguments: validate and print `version=` and `minecraft=` lines (for $GITHUB_OUTPUT).
 With --published CATALOG: print `published=true|false`: whether this version's jars are already there.
-With --catalog CATALOG: copy the jars into CATALOG/mods/travelrework/<minecraft>/ and update the READMEs and
+With --catalog CATALOG: copy the jars into CATALOG/mods/travel/<minecraft>/ and update the READMEs and
 mod.json the download site reads. Never commits or pushes.
 """
 
@@ -17,12 +17,12 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD_ID = "travelrework"
-NAME = "Travel Rework"
-SOURCE = "https://github.com/ScryHat/travel-rework"
+MOD_ID = "travel"
+NAME = "Travel"
+SOURCE = "https://github.com/ScryHat/travel"
 SUMMARY = "Reworks how players travel, with a game rule for each change."
 LOADERS = ("fabric", "neoforge")
-MAIN_CLASS = "com/scryhat/travelrework/TravelRework.class"
+MAIN_CLASS = "com/scryhat/travel/Travel.class"
 VERSION = r"\d+(?:\.\d+)+"
 
 
@@ -170,7 +170,7 @@ def publish(catalog, props, jars):
     lines, start, end = table(root_doc.read_text(encoding="utf-8"), header)
     row = f"| [{NAME}](mods/{MOD_ID}/) (`{MOD_ID}`) | {SUMMARY} | {', '.join(games)} | Fabric, NeoForge | {latest} |\n"
     ours = [i for i in range(start, end) if lines[i].startswith(f"| [{NAME}](mods/{MOD_ID}/)")]
-    require(len(ours) <= 1, "Duplicate Travel Rework row in the root README")
+    require(len(ours) <= 1, "Duplicate Travel row in the root README")
     if ours:
         lines[ours[0]] = row
     else:
