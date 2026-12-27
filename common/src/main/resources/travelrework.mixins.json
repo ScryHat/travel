@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"package": "com.scryhat.travelrework.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"FireworkRocketItemMixin",
+		"MinecraftServerMixin",
+		"NetherPortalBlockMixin",
+		"PortalShapeAccessor",
+		"PortalShapeMixin",
+		"ServerLevelMixin",
+		"TemplateStructurePieceAccessor",
+		"TridentItemMixin",
+		"WindChargeItemMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -3,7 +3,7 @@ architectury {
 }
 
 dependencies {
-	// Only for the Mixin annotations for mixins in com.scryhat.travelrestrictions.mixin.
+	// Only for the Mixin annotations for mixins in com.scryhat.travelrework.mixin.
 	// Do NOT use other Fabric Loader classes here: common code must run on every loader.
 	// Anything loader-specific goes in the fabric and neoforge modules.
 	implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"

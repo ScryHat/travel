@@ -1,29 +1,29 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
 license = "All-Rights-Reserved"
-issueTrackerURL = "https://github.com/ScryHat/travel-restrictions/issues"
+issueTrackerURL = "https://github.com/ScryHat/travel-rework/issues"
 
 [[mods]]
-modId = "travelrestrictions"
+modId = "travelrework"
 version = "${version}"
-displayName = "Travel Restrictions"
+displayName = "Travel Rework"
 authors = "ScryHat"
-displayURL = "https://github.com/ScryHat/travel-restrictions"
+displayURL = "https://github.com/ScryHat/travel-rework"
 description = '''
-Restricts how players can travel.
+Reworks how players travel, with a game rule for each change.
 '''
 
 [[mixins]]
-config = "travelrestrictions.mixins.json"
+config = "travelrework.mixins.json"
 
-[[dependencies.travelrestrictions]]
+[[dependencies.travelrework]]
 modId = "neoforge"
 type = "required"
 versionRange = "[${neoforge_version},)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.travelrestrictions]]
+[[dependencies.travelrework]]
 modId = "minecraft"
 type = "required"
 versionRange = "[${minecraft_version},26.5)"

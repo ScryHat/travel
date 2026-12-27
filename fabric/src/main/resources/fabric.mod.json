@@ -1,36 +1,36 @@
 {
 	"schemaVersion": 1,
-	"id": "travelrestrictions",
+	"id": "travelrework",
 	"version": "${version}",
-	"name": "Travel Restrictions",
-	"description": "Restricts how players can travel.",
+	"name": "Travel Rework",
+	"description": "Reworks how players travel, with a game rule for each change.",
 	"authors": [
 		"ScryHat"
 	],
 	"contact": {
-		"homepage": "https://github.com/ScryHat/travel-restrictions",
-		"sources": "https://github.com/ScryHat/travel-restrictions"
+		"homepage": "https://github.com/ScryHat/travel-rework",
+		"sources": "https://github.com/ScryHat/travel-rework"
 	},
 	"license": "All-Rights-Reserved",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.scryhat.travelrestrictions.fabric.TravelRestrictionsFabric"
+			"com.scryhat.travelrework.fabric.TravelReworkFabric"
 		],
 		"client": [
-			"com.scryhat.travelrestrictions.fabric.TravelRestrictionsFabricClient"
+			"com.scryhat.travelrework.fabric.TravelReworkFabricClient"
 		],
 		"fabric-gametest": [
-			"com.scryhat.travelrestrictions.fabric.gametest.LoadGameTests",
-			"com.scryhat.travelrestrictions.fabric.gametest.ElytraGameTests",
-			"com.scryhat.travelrestrictions.fabric.gametest.NetherPortalGameTests"
+			"com.scryhat.travelrework.fabric.gametest.LoadGameTests",
+			"com.scryhat.travelrework.fabric.gametest.ElytraGameTests",
+			"com.scryhat.travelrework.fabric.gametest.NetherPortalGameTests"
 		],
 		"fabric-client-gametest": [
-			"com.scryhat.travelrestrictions.fabric.gametest.ElytraClientGameTests"
+			"com.scryhat.travelrework.fabric.gametest.ElytraClientGameTests"
 		]
 	},
 	"mixins": [
-		"travelrestrictions.mixins.json"
+		"travelrework.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=${fabric_loader_version}",

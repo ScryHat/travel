@@ -1,7 +1,18 @@
-# Travel Restrictions releases
+# Travel Rework releases
 
 Each release needs a `## <version>` section here before it is published: CI copies it into the
 changelog in scryhat-mc-mods. Newest first.
+
+## 0.3.0
+
+Travel Restrictions is now **Travel Rework**, to make room for new ways to travel as well as limits. Nothing plays
+differently in this release.
+
+The mod ID changed from `travelrestrictions` to `travelrework`. Remove the old jar from the server and every client.
+Game rules now start with `travelrework:`, for example `travelrework:elytra_rockets`.
+
+Worlds that used Travel Restrictions keep their game rules, saved portal exits and opened ruined portals. Going back
+to Travel Restrictions afterwards isn't supported, so back up the world first.
 
 ## 0.2.0
 

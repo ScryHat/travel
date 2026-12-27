@@ -9,7 +9,7 @@ pluginManagement {
 }
 
 // Should match your modid
-rootProject.name = 'travelrestrictions'
+rootProject.name = 'travelrework'
 
 // Architectury layout: the mod itself lives in common/; fabric/ and neoforge/ hold the little that differs per
 // loader (entrypoints, events, metadata) and each build one release jar.

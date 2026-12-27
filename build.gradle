@@ -45,7 +45,7 @@ subprojects {
 }
 
 // Release jars are named <modid>_<minecraft version>_<loader>_<mod version>.jar,
-// e.g. travelrestrictions_26.4.1_fabric_0.1.0.jar: the naming standard of the scryhat-mc-mods repo.
+// e.g. travelrework_26.4.1_fabric_0.1.0.jar: the naming standard of the scryhat-mc-mods repo.
 // The loader modules use this for their shadowJar (the jar that ships).
 ext.releaseName = { String loader ->
 	"${rootProject.mod_id}_${rootProject.minecraft_version}_${loader}_${rootProject.mod_version}"

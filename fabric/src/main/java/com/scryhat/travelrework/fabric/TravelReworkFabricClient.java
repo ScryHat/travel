@@ -1,0 +1,17 @@
+package com.scryhat.travelrework.fabric;
+
+import com.scryhat.travelrework.ElytraRules;
+import com.scryhat.travelrework.ElytraRulesPayload;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+
+/** Fabric client entrypoint: receives the server's rules. */
+public final class TravelReworkFabricClient implements ClientModInitializer {
+	@Override
+	public void onInitializeClient() {
+		ClientPlayNetworking.registerGlobalReceiver(ElytraRulesPayload.TYPE,
+				(payload, context) -> ElytraRules.setClientRules(payload));
+		ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> ElytraRules.resetClientRules());
+	}
+}
