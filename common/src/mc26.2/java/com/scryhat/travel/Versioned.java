@@ -6,6 +6,9 @@ import com.scryhat.travel.mixin.PortalShapeAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.StructureTags;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.gamerules.GameRule;
 import net.minecraft.world.level.gamerules.GameRuleCategory;
@@ -16,6 +19,8 @@ import org.jspecify.annotations.Nullable;
 
 /** The Minecraft code that differs between versions. Each version has its own copy of this class. */
 final class Versioned {
+	static final EntityType<LightningBolt> LIGHTNING_BOLT = EntityTypes.LIGHTNING_BOLT;
+
 	private Versioned() {
 	}
 

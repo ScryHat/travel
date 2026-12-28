@@ -34,7 +34,6 @@ import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
@@ -53,7 +52,6 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.structures.RuinedPortalPiece;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.storage.SavedDataStorage;
 import net.minecraft.world.phys.BlockHitResult;
@@ -195,7 +193,7 @@ public class NetherPortalGameTests {
 		List<String> messages = new ArrayList<>();
 		ServerPlayer player = playerSeeing(level, messages);
 		player.setPos(portal.getX() + 1, portal.getY(), portal.getZ() + 2);
-		Entity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, PORTAL.offset(0, 0, 2));
+		Entity pig = helper.spawnWithNoFreeWill(VersionedTests.PIG, PORTAL.offset(0, 0, 2));
 
 		// Other tests light ruined portals too, but take theirs out again within the tick, which ends the show.
 		int before = openings.size();
@@ -373,7 +371,7 @@ public class NetherPortalGameTests {
 	}
 
 	private static TeleportTransition enter(ServerLevel level, BlockPos portal) {
-		Entity pig = EntityTypes.PIG.create(level, EntitySpawnReason.COMMAND);
+		Entity pig = VersionedTests.PIG.create(level, EntitySpawnReason.COMMAND);
 		pig.setPos(portal.getX() + 1, portal.getY(), portal.getZ() + 0.5);
 		return ((NetherPortalBlock) Blocks.NETHER_PORTAL).getPortalDestination(level, pig, portal);
 	}
@@ -398,7 +396,7 @@ public class NetherPortalGameTests {
 		for (Identifier design : designs) {
 			for (Rotation rotation : Rotation.values()) {
 				for (Mirror mirror : new Mirror[] {Mirror.NONE, Mirror.FRONT_BACK}) {
-					checkDesign(helper, piece(level, design, origin, rotation, mirror), design + " " + rotation + " " + mirror);
+					checkDesign(helper, VersionedTests.ruin(level, design, origin, rotation, mirror), design + " " + rotation + " " + mirror);
 				}
 			}
 		}
@@ -491,17 +489,9 @@ public class NetherPortalGameTests {
 		}
 	}
 
-	private static RuinedPortalPiece piece(ServerLevel level, Identifier design, BlockPos pos, Rotation rotation, Mirror mirror) {
-		StructureTemplate template = VersionedTests.template(level, design);
-		return new RuinedPortalPiece(level.registryAccess(), VersionedTests.templates(level), pos,
-				RuinedPortalPiece.VerticalPlacement.ON_LAND_SURFACE,
-				new RuinedPortalPiece.Properties(false, 0, false, false, false, false), design, template, rotation, mirror,
-				new BlockPos(template.getSize().getX() / 2, 0, template.getSize().getZ() / 2));
-	}
-
 	/** Records a ruined portal whose original portal was here, as world generation would, without its blocks. */
 	private static void addRuin(ServerLevel level, BlockPos portal) {
-		RuinedPortalPiece piece = piece(level, Identifier.withDefaultNamespace("ruined_portal/portal_1"), portal,
+		RuinedPortalPiece piece = VersionedTests.ruin(level, Identifier.withDefaultNamespace("ruined_portal/portal_1"), portal,
 				Rotation.CLOCKWISE_90, Mirror.NONE);
 		BoundingBox frame = RuinedPortalFrames.of(piece).getFirst();
 		piece.move(portal.getX() - frame.minX(), portal.getY() - frame.minY(), portal.getZ() - frame.minZ());

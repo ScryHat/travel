@@ -60,8 +60,7 @@ class CatalogTest(unittest.TestCase):
         site = json.loads((self.mod / "mod.json").read_text())
         self.assertEqual(list(site["requirements"]), [self.mc, "1.0"])
         self.assertEqual(set(site["requirements"][self.mc]), {"fabric", "neoforge"})
-        newest = self.props["newest_minecraft_version"]
-        self.assertEqual(site.get("worksOn", {}).get(self.mc, []), [newest] if newest != self.mc else [])
+        self.assertEqual(site.get("worksOn", {}).get(self.mc, []), catalog.patches(self.props))
         details = (self.mod / self.mc / "README.md").read_text()
         self.assertIn(f"### {self.version} (", details)
         self.assertIn(f"Works on Minecraft {catalog.supported(self.props)}.", details)
@@ -86,6 +85,14 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "Bump mod_version"):
             catalog.publish(self.root, self.props, self.jars)
         self.assertEqual(self.snapshot(), before)
+
+    def test_patches(self):
+        props = {"minecraft_version": "26.1", "newest_minecraft_version": "26.1.2"}
+        self.assertEqual(catalog.patches(props), ["26.1.1", "26.1.2"])
+        self.assertEqual(catalog.supported(props), "26.1, 26.1.1 and 26.1.2")
+        props["newest_minecraft_version"] = "26.1"
+        self.assertEqual(catalog.patches(props), [])
+        self.assertEqual(catalog.supported(props), "26.1")
 
     def test_every_minecraft_version(self):
         for release in self.releases:

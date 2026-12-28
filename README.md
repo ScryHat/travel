@@ -1,6 +1,6 @@
 # Travel
 
-A Minecraft mod (26.2, 26.4 and 26.4.1) for **Fabric** and **NeoForge**, built from one codebase with
+A Minecraft mod (26.1 to 26.4, patches included) for **Fabric** and **NeoForge**, built from one codebase with
 [Architectury](https://docs.architectury.dev/) (build tooling only: players don't need Architectury API).
 
 It reworks how players travel. Every change is a game rule, whether it limits a way of getting around or adds a new
@@ -58,7 +58,7 @@ for each version (`Versioned`, `VersionedTests`).
 
 Add `-Pwith_better_horses` to any of the run commands to load Icy's Better Horses too.
 
-These use Minecraft 26.4. Add `-Pminecraft=26.2` to any of them for 26.2.
+These use Minecraft 26.4. Add e.g. `-Pminecraft=26.1` to any of them for another version.
 
 ### Minecraft versions
 Each major Minecraft version has a file in `versions/` with the versions of Minecraft, Fabric Loader, Fabric API and
