@@ -93,15 +93,22 @@ def cells(row):
     return [cell.strip() for cell in row.strip().strip("|").split("|")]
 
 
+def supported(props):
+    """The Minecraft versions the jars are tested on, for people to read: "26.4 and 26.4.1"."""
+    return " and ".join(dict.fromkeys((props["minecraft_version"], props["newest_minecraft_version"])))
+
+
 def requirements_md(props):
     mc, java = props["minecraft_version"], props["java_version"]
     return f"""## Requirements
+
+Works on Minecraft {supported(props)}.
 
 ### Fabric
 | Requirement | Version |
 |---|---|
 | Fabric Loader | {props['fabric_loader_version']} or newer |
-| Fabric API | a {mc} build, {props['fabric_api_version']} or newer |
+| Fabric API | the build for your Minecraft version, {props['fabric_api_version']} or newer |
 | Java | {java} or newer (bundled with the official launcher) |
 
 See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
@@ -203,7 +210,7 @@ def publish(catalog, props, jars):
     if version_doc.exists():
         details = version_doc.read_text(encoding="utf-8")
     else:
-        details = (f"# {NAME} for Minecraft {mc}\n\nJars in this folder are for **Minecraft: Java Edition {mc}**. "
+        details = (f"# {NAME} for Minecraft {mc}\n\nJars in this folder are for **Minecraft: Java Edition {mc}** and its patches. "
                    f"Back to [{NAME}](../README.md).\n\n| Mod version | Fabric | NeoForge |\n|---|---|---|\n\n"
                    f"Needed on both the server and every client.\n\n{requirements_md(props)}## Changelog\n")
     lines, start, end = table(details, "| Mod version | Fabric | NeoForge |")
@@ -231,6 +238,11 @@ def publish(catalog, props, jars):
         }
         site["requirements"] = dict(sorted(site["requirements"].items(),
                                            key=lambda item: version_key(item[0]), reverse=True))
+
+    # Patches this folder's jars also run on, so the site offers them there. Ones added by earlier releases stay.
+    patches = {*site.get("worksOn", {}).get(mc, []), props["newest_minecraft_version"]} - {mc}
+    if patches:
+        site.setdefault("worksOn", {})[mc] = sorted(patches, key=version_key)
 
     folder.mkdir(parents=True, exist_ok=True)
     for jar, target in zip(jars, targets(catalog, props, jars)):

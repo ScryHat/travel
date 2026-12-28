@@ -63,8 +63,46 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
+  # The jars are built for the first release of a major Minecraft version, and must also work on its newest patch.
+  test:
+    name: test (${{ matrix.minecraft }}, ${{ matrix.loader }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: [first release, newest patch]
+        loader: [fabric, neoforge]
+    env:
+      PATCH: ${{ matrix.minecraft == 'newest patch' && '-Pnewest_patch' || '' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+      - name: Run the game tests
+        if: matrix.loader == 'fabric'
+        run: ./gradlew --no-daemon --max-workers=2 $PATCH :fabric:runGametest
+      - name: Start a server, then stop it
+        if: matrix.loader == 'neoforge'
+        shell: bash
+        run: |
+          touch server.log
+          {
+            for _ in {1..1200}; do
+              if grep -qE 'Done \(|BUILD FAILED' server.log; then break; fi
+              sleep 1
+            done
+            echo stop
+          } | ./gradlew --no-daemon --max-workers=2 $PATCH :neoforge:runServer 2>&1 | tee server.log
+          grep -q 'Done (' server.log
+
   publish:
-    needs: build
+    needs: [build, test]
     if: >-
       github.repository == 'ScryHat/travel' &&
       needs.build.outputs.version != '0.0.0' &&

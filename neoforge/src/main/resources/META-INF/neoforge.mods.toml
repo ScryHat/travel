@@ -30,3 +30,9 @@ versionRange = "[${minecraft_version},26.5)"
 ordering = "NONE"
 side = "BOTH"
 
+[[dependencies.travel]]
+modId = "icys_better_horses"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "BOTH"

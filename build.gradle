@@ -5,6 +5,13 @@ plugins {
 	id 'com.gradleup.shadow' version '9.4.3' apply false
 }
 
+// -Pnewest_patch: test against the newest Minecraft patch. Releases are always built without it.
+if (project.hasProperty('newest_patch')) {
+	for (name in ['minecraft_version', 'fabric_api_version', 'neoforge_version']) {
+		ext.set(name, project.property("newest_${name}"))
+	}
+}
+
 architectury {
 	minecraft = project.minecraft_version
 }
@@ -20,6 +27,20 @@ subprojects {
 
 	base {
 		archivesName = "${rootProject.mod_id}-${project.name}"
+	}
+
+	repositories {
+		exclusiveContent {
+			forRepository {
+				maven {
+					name = 'Modrinth'
+					url = 'https://api.modrinth.com/maven'
+				}
+			}
+			filter {
+				includeGroup 'maven.modrinth'
+			}
+		}
 	}
 
 	dependencies {

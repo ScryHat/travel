@@ -59,8 +59,11 @@ class CatalogTest(unittest.TestCase):
         site = json.loads((self.mod / "mod.json").read_text())
         self.assertEqual(list(site["requirements"]), [self.mc, "1.0"])
         self.assertEqual(set(site["requirements"][self.mc]), {"fabric", "neoforge"})
+        newest = self.props["newest_minecraft_version"]
+        self.assertEqual(site.get("worksOn", {}).get(self.mc, []), [newest] if newest != self.mc else [])
         details = (self.mod / self.mc / "README.md").read_text()
         self.assertIn(f"### {self.version} (", details)
+        self.assertIn(f"Works on Minecraft {catalog.supported(self.props)}.", details)
         self.assertIn(f"| NeoForge | {self.props['neoforge_version']} or newer", details)
         for jar in self.jars:
             self.assertEqual((self.mod / self.mc / jar.name).read_bytes(), jar.read_bytes())

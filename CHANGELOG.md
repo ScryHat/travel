@@ -3,6 +3,12 @@
 Each release needs a `## <version>` section here before it is published: CI copies it into the
 changelog in scryhat-mc-mods. Newest first.
 
+## 0.2.1
+
+Works on Minecraft 26.4 as well as 26.4.1, with one jar for both. Nothing changes in the game.
+
+Icy's Better Horses is now listed as an optional mod: Travel works with or without it.
+
 ## 0.2.0
 
 Limits on Nether portals. Both are game rules, set per world. On Fabric, players need the mod too to join a server

@@ -1,6 +1,6 @@
 # Travel
 
-A Minecraft 26.4.1 mod for **Fabric** and **NeoForge**, built from one codebase with
+A Minecraft 26.4 mod (26.4.1 included) for **Fabric** and **NeoForge**, built from one codebase with
 [Architectury](https://docs.architectury.dev/) (build tooling only: players don't need Architectury API).
 
 It reworks how players travel. Every change is a game rule, whether it limits a way of getting around or adds a new
@@ -28,6 +28,10 @@ The first time each ruined portal is lit, it opens with harmless lightning, soul
 Players need the mod on their client too. On Fabric they can't join without it: Fabric turns away clients that don't know
 a game rule the server has. On NeoForge they can, but the server can't stop an unmodded client from using riptide.
 
+## Optional mods
+Travel works with or without [Icy's Better Horses](https://modrinth.com/mod/icys-better-horses). If you use it, install
+it on both the server and every client.
+
 ## Requirements
 - JDK 25 (Eclipse Temurin)
 
@@ -47,6 +51,12 @@ a game rule the server has. On NeoForge they can, but the server can't stop an u
 ./gradlew :fabric:runGametest  # headless check that the mod loads and its game tests pass
 ./gradlew :fabric:runClientGametest  # opens a client to check it receives the server's game rules
 ```
+
+Add `-Pwith_better_horses` to any of the run commands to load Icy's Better Horses too.
+
+Travel is built for the first release of a major Minecraft version, and the same jars run on its patches (26.4.1). Add
+`-Pnewest_patch` to any run command to use the newest patch instead; CI tests both. When a new patch comes out, update
+the `newest_*` versions in `gradle.properties`. Only if a patch breaks the mod does it need jars of its own.
 
 Versions (Minecraft, Fabric Loader, Fabric API, NeoForge, Architectury Loom) live in `gradle.properties`.
 On a Minecraft update, check https://docs.architectury.dev/api/getting-started/setup/ for the matching
