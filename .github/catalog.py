@@ -102,9 +102,16 @@ def cells(row):
     return [cell.strip() for cell in row.strip().strip("|").split("|")]
 
 
+def patches(props):
+    """The patches of this Minecraft version that the jars also run on, up to the newest."""
+    mc, newest = props["minecraft_version"], props["newest_minecraft_version"]
+    return [] if newest == mc else [f"{mc}.{n}" for n in range(1, int(newest.removeprefix(mc + ".")) + 1)]
+
+
 def supported(props):
-    """The Minecraft versions the jars are tested on, for people to read: "26.4 and 26.4.1"."""
-    return " and ".join(dict.fromkeys((props["minecraft_version"], props["newest_minecraft_version"])))
+    """The Minecraft versions the jars run on, for people to read: "26.1, 26.1.1 and 26.1.2"."""
+    *others, last = [props["minecraft_version"], *patches(props)]
+    return f"{', '.join(others)} and {last}" if others else last
 
 
 def requirements_md(props):
@@ -249,9 +256,9 @@ def publish(catalog, props, jars):
                                            key=lambda item: version_key(item[0]), reverse=True))
 
     # Patches this folder's jars also run on, so the site offers them there. Ones added by earlier releases stay.
-    patches = {*site.get("worksOn", {}).get(mc, []), props["newest_minecraft_version"]} - {mc}
-    if patches:
-        site.setdefault("worksOn", {})[mc] = sorted(patches, key=version_key)
+    works_on = {*site.get("worksOn", {}).get(mc, []), *patches(props)}
+    if works_on:
+        site.setdefault("worksOn", {})[mc] = sorted(works_on, key=version_key)
 
     folder.mkdir(parents=True, exist_ok=True)
     for jar, target in zip(jars, targets(catalog, props, jars)):
@@ -273,7 +280,7 @@ if __name__ == "__main__":
         print(f"published={str(all(published(args.published, *release) for release in releases)).lower()}")
     else:
         print(f"version={releases[0][0]['mod_version']}")
-        print(f"minecraft={' and '.join(props['minecraft_version'] for props, _ in releases)}")
+        print(f"minecraft={', '.join(props['minecraft_version'] for props, _ in releases)}")
     if args.catalog:
         for release in releases:
             if not published(args.catalog, *release):

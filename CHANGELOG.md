@@ -3,6 +3,11 @@
 Each release needs a `## <version>` section here before it is published: CI copies it into the
 changelog in scryhat-mc-mods. Newest first.
 
+## 0.2.3
+
+Travel is now also released for Minecraft 26.1 (26.1.1 and 26.1.2 included) and 26.3, with everything it has on 26.4.
+Nothing changes in the game.
+
 ## 0.2.2
 
 Travel is now also released for Minecraft 26.2, with everything it has on 26.4. Nothing changes in the game.

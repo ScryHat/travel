@@ -8,7 +8,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -34,16 +33,16 @@ public class ElytraGameTests {
 	@GameTest
 	public void rocketInFlight(GameTestHelper helper) {
 		withRule(helper, ElytraRules.ROCKETS, false, () -> useInFlight(helper, Items.FIREWORK_ROCKET, false));
-		helper.assertEntityNotPresent(EntityTypes.FIREWORK_ROCKET);
+		helper.assertEntityNotPresent(VersionedTests.FIREWORK_ROCKET);
 		withRule(helper, ElytraRules.ROCKETS, true, () -> useInFlight(helper, Items.FIREWORK_ROCKET, true));
-		helper.assertEntityPresent(EntityTypes.FIREWORK_ROCKET);
+		helper.assertEntityPresent(VersionedTests.FIREWORK_ROCKET);
 		helper.succeed();
 	}
 
 	@GameTest
 	public void windChargeInFlight(GameTestHelper helper) {
 		withRule(helper, ElytraRules.WIND_CHARGES, false, () -> useInFlight(helper, Items.WIND_CHARGE, false));
-		helper.assertEntityNotPresent(EntityTypes.WIND_CHARGE);
+		helper.assertEntityNotPresent(VersionedTests.WIND_CHARGE);
 		withRule(helper, ElytraRules.WIND_CHARGES, true, () -> useInFlight(helper, Items.WIND_CHARGE, true));
 		helper.succeed();
 	}

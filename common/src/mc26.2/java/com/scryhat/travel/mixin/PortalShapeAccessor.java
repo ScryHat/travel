@@ -21,7 +21,7 @@ public interface PortalShapeAccessor {
 	@Accessor("height")
 	int travel$height();
 
-	/** What frames are made of. Public in Minecraft 26.4. */
+	/** What frames are made of. Public since Minecraft 26.3. */
 	@Accessor("FRAME")
 	static BlockBehaviour.StatePredicate travel$frame() {
 		throw new AssertionError();

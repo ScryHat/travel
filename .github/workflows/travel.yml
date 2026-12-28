@@ -76,7 +76,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        minecraft: ['26.2', '26.4']  # every file in versions/
+        minecraft: ['26.1', '26.2', '26.3', '26.4']  # every file in versions/
         patch: [first release, newest patch]
         loader: [fabric, neoforge]
     env:
