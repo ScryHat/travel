@@ -1,4 +1,4 @@
-"""Exercise the publisher against throwaway catalogs, after `./gradlew build releaseJars`."""
+"""Exercise the publisher against throwaway catalogs, after `./gradlew build releaseJars` for each Minecraft version."""
 
 import json
 from pathlib import Path
@@ -25,7 +25,8 @@ Hand-written text that must survive.
 
 class CatalogTest(unittest.TestCase):
     def setUp(self):
-        self.props, self.jars = catalog.validate()
+        self.releases = [catalog.validate(minecraft) for minecraft in catalog.minecraft_versions()]
+        self.props, self.jars = self.releases[0]
         self.mc, self.version = self.props["minecraft_version"], self.props["mod_version"]
         self.directory = tempfile.TemporaryDirectory()
         self.root = Path(self.directory.name)
@@ -85,6 +86,21 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "Bump mod_version"):
             catalog.publish(self.root, self.props, self.jars)
         self.assertEqual(self.snapshot(), before)
+
+    def test_every_minecraft_version(self):
+        for release in self.releases:
+            self.assertFalse(catalog.published(self.root, *release))
+            catalog.publish(self.root, *release)
+        versions = catalog.minecraft_versions()
+        overview = (self.mod / "README.md").read_text()
+        self.assertEqual(overview.count(f"| {self.version} (latest) |"), len(versions))
+        self.assertIn(f"| {', '.join(versions)} | Fabric, NeoForge | {self.version} |",
+                      (self.root / "README.md").read_text())
+        self.assertEqual(list(json.loads((self.mod / "mod.json").read_text())["requirements"]), versions)
+        for props, jars in self.releases:
+            self.assertTrue(catalog.published(self.root, props, jars))
+            details = (self.mod / props["minecraft_version"] / "README.md").read_text()
+            self.assertIn(f"Works on Minecraft {catalog.supported(props)}.", details)
 
 
 if __name__ == "__main__":

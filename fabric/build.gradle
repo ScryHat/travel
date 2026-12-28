@@ -57,6 +57,9 @@ dependencies {
 	shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
 }
 
+// What differs between Minecraft versions is in src/mc<version>; everything else is in src/main.
+sourceSets.main.java.srcDir "src/mc${rootProject.minecraft}/java"
+
 processResources {
 	def props = [version: project.version, minecraft_version: rootProject.minecraft_version,
 			fabric_loader_version: rootProject.fabric_loader_version,
