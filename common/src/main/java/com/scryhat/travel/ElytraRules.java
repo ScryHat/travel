@@ -1,8 +1,6 @@
 package com.scryhat.travel;
 
-import com.mojang.serialization.Codec;
 import java.util.function.BiConsumer;
-import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -10,12 +8,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gamerules.GameRule;
 import net.minecraft.world.level.gamerules.GameRuleCategory;
-import net.minecraft.world.level.gamerules.GameRuleType;
-import net.minecraft.world.level.gamerules.GameRuleTypeVisitor;
 
 /**
  * The game rules for what may speed up Elytra flight; true means allowed.
@@ -39,9 +34,7 @@ public final class ElytraRules {
 	}
 
 	static GameRule<Boolean> rule(boolean defaultValue) {
-		return new GameRule<>(GameRuleCategory.PLAYER, GameRuleType.BOOL, BooleanArgument.INSTANCE,
-				GameRuleTypeVisitor::visitBoolean, Codec.BOOL, value -> value ? 1 : 0, defaultValue,
-				FeatureFlagSet.of());
+		return Versioned.booleanRule(GameRuleCategory.PLAYER, defaultValue);
 	}
 
 	/** Each loader calls this when its game rule registry is open. */

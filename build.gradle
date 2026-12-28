@@ -5,6 +5,13 @@ plugins {
 	id 'com.gradleup.shadow' version '9.4.3' apply false
 }
 
+// Everything that depends on the Minecraft version, from versions/<minecraft>.properties.
+file("versions/${minecraft}.properties").withReader('UTF-8') { reader ->
+	def versions = new Properties()
+	versions.load(reader)
+	versions.each { name, value -> ext.set(name as String, value) }
+}
+
 // -Pnewest_patch: test against the newest Minecraft patch. Releases are always built without it.
 if (project.hasProperty('newest_patch')) {
 	for (name in ['minecraft_version', 'fabric_api_version', 'neoforge_version']) {
@@ -66,15 +73,15 @@ subprojects {
 }
 
 // Release jars are named <modid>_<minecraft version>_<loader>_<mod version>.jar,
-// e.g. travel_26.4.1_fabric_0.1.0.jar: the naming standard of the scryhat-mc-mods repo.
+// e.g. travel_26.4_fabric_0.2.1.jar: the naming standard of the scryhat-mc-mods repo.
 // The loader modules use this for their shadowJar (the jar that ships).
 ext.releaseName = { String loader ->
 	"${rootProject.mod_id}_${rootProject.minecraft_version}_${loader}_${rootProject.mod_version}"
 }
 
-// The two jars that ship, staged in build/release for CI to check and publish (.github/catalog.py).
+// The two jars that ship, staged in build/release/<minecraft version> for CI to check and publish (.github/catalog.py).
 tasks.register('releaseJars', Sync) {
-	into layout.buildDirectory.dir('release')
+	into layout.buildDirectory.dir("release/${minecraft_version}")
 	for (loader in ['fabric', 'neoforge']) {
 		from(project(":${loader}").tasks.named('shadowJar').flatMap { it.archiveFile })
 	}

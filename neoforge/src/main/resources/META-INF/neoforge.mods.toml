@@ -26,7 +26,7 @@ side = "BOTH"
 [[dependencies.travel]]
 modId = "minecraft"
 type = "required"
-versionRange = "[${minecraft_version},26.5)"
+versionRange = "[${minecraft_version},${next_minecraft_version})"
 ordering = "NONE"
 side = "BOTH"
 

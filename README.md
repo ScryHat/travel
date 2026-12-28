@@ -1,6 +1,6 @@
 # Travel
 
-A Minecraft 26.4 mod (26.4.1 included) for **Fabric** and **NeoForge**, built from one codebase with
+A Minecraft mod (26.2, 26.4 and 26.4.1) for **Fabric** and **NeoForge**, built from one codebase with
 [Architectury](https://docs.architectury.dev/) (build tooling only: players don't need Architectury API).
 
 It reworks how players travel. Every change is a game rule, whether it limits a way of getting around or adds a new
@@ -39,10 +39,14 @@ it on both the server and every client.
 - `common/`: the mod itself. Plain Minecraft code only.
 - `fabric/`: the Fabric entrypoint, `fabric.mod.json` and the game tests.
 - `neoforge/`: the NeoForge entrypoint and `META-INF/neoforge.mods.toml`.
+- `versions/`: a file for each Minecraft version the mod is released for.
+
+Code that differs between Minecraft versions is in `src/mc<version>/` next to `src/main/`, in a class with the same name
+for each version (`Versioned`, `VersionedTests`).
 
 ## Build & run
 ```
-./gradlew build releaseJars    # release jars, staged in build/release:
+./gradlew build releaseJars    # release jars, staged in build/release/<MC version>:
                                #   travel_<MC version>_fabric_<version>.jar
                                #   travel_<MC version>_neoforge_<version>.jar
 ./gradlew :fabric:runClient    # launch Minecraft with the mod on Fabric
@@ -54,17 +58,24 @@ it on both the server and every client.
 
 Add `-Pwith_better_horses` to any of the run commands to load Icy's Better Horses too.
 
-Travel is built for the first release of a major Minecraft version, and the same jars run on its patches (26.4.1). Add
-`-Pnewest_patch` to any run command to use the newest patch instead; CI tests both. When a new patch comes out, update
-the `newest_*` versions in `gradle.properties`. Only if a patch breaks the mod does it need jars of its own.
+These use Minecraft 26.4. Add `-Pminecraft=26.2` to any of them for 26.2.
 
-Versions (Minecraft, Fabric Loader, Fabric API, NeoForge, Architectury Loom) live in `gradle.properties`.
+### Minecraft versions
+Each major Minecraft version has a file in `versions/` with the versions of Minecraft, Fabric Loader, Fabric API and
+NeoForge to build with. Its jars are built for the first release of that version and also run on its patches (26.4.1).
+Add `-Pnewest_patch` to any run command to use the newest patch instead; CI tests both. When a new patch comes out,
+update the `newest_*` versions in the file. Only if a patch breaks the mod does it need jars of its own.
+
+To support another major version, add a file to `versions/`, its `src/mc<version>/` folders, and the version to the test
+matrix in `.github/workflows/travel.yml`.
+
+The versions that don't depend on Minecraft's (Architectury Loom and its plugin) live in `gradle.properties`.
 On a Minecraft update, check https://docs.architectury.dev/api/getting-started/setup/ for the matching
 Loom and plugin versions.
 
 ## Releasing
-CI (`.github/workflows/travel.yml`) builds and checks both jars on every push and pull request that
-touches the mod. To release, bump `mod_version` in `gradle.properties`, add a `## <version>` section to
+CI (`.github/workflows/travel.yml`) builds and checks the jars for every Minecraft version on every push and pull
+request that touches the mod. To release, bump `mod_version` in `gradle.properties`, add a `## <version>` section to
 `CHANGELOG.md`, and push to `main`: CI publishes the jars to
 [scryhat-mc-mods](https://github.com/ScryHat/scryhat-mc-mods) and updates its READMEs and `mod.json` there
 (`.github/catalog.py`), creating the mod's page on the first release. Pushes that don't bump the version publish

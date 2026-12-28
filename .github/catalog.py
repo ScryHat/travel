@@ -1,9 +1,11 @@
-"""Check the two release jars Gradle staged in build/release; optionally add them to a catalog checkout.
+"""Check the release jars Gradle staged in build/release; optionally add them to a catalog checkout.
 
-Without arguments: validate and print `version=` and `minecraft=` lines (for $GITHUB_OUTPUT).
-With --published CATALOG: print `published=true|false`: whether this version's jars are already there.
-With --catalog CATALOG: copy the jars into CATALOG/mods/travel/<minecraft>/ and update the READMEs and
-mod.json the download site reads. Never commits or pushes.
+There are two jars, one per loader, for each Minecraft version that has a file in versions/.
+
+Without arguments: validate them all and print `version=` and `minecraft=` lines (for $GITHUB_OUTPUT).
+With --published CATALOG: print `published=true|false`: whether all of this version's jars are already there.
+With --catalog CATALOG: copy the jars that aren't there yet into CATALOG/mods/travel/<minecraft>/ and update the
+READMEs and mod.json the download site reads. Never commits or pushes.
 """
 
 import argparse
@@ -35,17 +37,24 @@ def version_key(value):
     return tuple(map(int, value.split(".")))
 
 
-def properties():
-    lines = (ROOT / "gradle.properties").read_text(encoding="utf-8").splitlines()
+def properties(path):
+    lines = path.read_text(encoding="utf-8").splitlines()
     return dict(line.split("=", 1) for line in lines if "=" in line and not line.lstrip().startswith("#"))
 
 
-def validate():
-    props = properties()
+def minecraft_versions():
+    """The Minecraft versions to release for, newest first."""
+    return sorted((path.stem for path in (ROOT / "versions").glob("*.properties")), key=version_key, reverse=True)
+
+
+def validate(minecraft):
+    """Check the jars for one Minecraft version. Returns its properties and the jars."""
+    props = properties(ROOT / "gradle.properties") | properties(ROOT / f"versions/{minecraft}.properties")
+    require(props["minecraft_version"] == minecraft, f"versions/{minecraft}.properties is for another version")
     mc, version = props["minecraft_version"], props["mod_version"]
     for value in (mc, version):
         require(re.fullmatch(VERSION, value), f"Expected a dotted numeric version: {value}")
-    folder = ROOT / "build/release"
+    folder = ROOT / "build/release" / mc
     jars = [folder / f"{MOD_ID}_{mc}_{loader}_{version}.jar" for loader in LOADERS]
     require(set(folder.glob("*.jar")) == set(jars), f"Expected exactly {[j.name for j in jars]} in {folder}")
     for loader, path in zip(LOADERS, jars):
@@ -63,7 +72,7 @@ def validate():
                 meta = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode())
                 deps = {dep["modId"]: dep["versionRange"] for dep in meta["dependencies"][MOD_ID]}
                 require(meta["mods"][0]["modId"] == MOD_ID and meta["mods"][0]["version"] == version
-                        and deps["minecraft"].startswith(f"[{mc},")
+                        and deps["minecraft"] == f"[{mc},{props['next_minecraft_version']})"
                         and deps["neoforge"] == f"[{props['neoforge_version']},)",
                         f"Wrong NeoForge metadata in {path}: {deps}")
     return props, jars
@@ -259,11 +268,13 @@ if __name__ == "__main__":
     group.add_argument("--catalog", type=Path, help="update this local catalog checkout (no commit, no push)")
     group.add_argument("--published", type=Path, help="say whether this version is already in this catalog")
     args = parser.parse_args()
-    properties_, artifacts = validate()
+    releases = [validate(minecraft) for minecraft in minecraft_versions()]
     if args.published:
-        print(f"published={str(published(args.published, properties_, artifacts)).lower()}")
+        print(f"published={str(all(published(args.published, *release) for release in releases)).lower()}")
     else:
-        print(f"version={properties_['mod_version']}")
-        print(f"minecraft={properties_['minecraft_version']}")
+        print(f"version={releases[0][0]['mod_version']}")
+        print(f"minecraft={' and '.join(props['minecraft_version'] for props, _ in releases)}")
     if args.catalog:
-        publish(args.catalog, properties_, artifacts)
+        for release in releases:
+            if not published(args.catalog, *release):
+                publish(args.catalog, *release)

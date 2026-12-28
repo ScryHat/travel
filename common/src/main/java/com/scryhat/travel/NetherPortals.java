@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.StructureTags;
 import net.minecraft.util.BlockUtil;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.Level;
@@ -76,7 +75,7 @@ public final class NetherPortals {
 
 	private static Component refusal(ServerLevel level, BoundingBox portal) {
 		boolean inRuin = BlockPos.betweenClosedStream(min(portal), max(portal)).anyMatch(pos ->
-				level.structureManager().getStructureWithPieceAt(pos, StructureTags.RUINED_PORTAL) != null);
+				Versioned.ruinedPortalAt(level, pos) != null);
 		// With the English text as a fallback for clients without the mod.
 		return (inRuin
 				? Component.translatableWithFallback("message.travel.portal_refused.ruin",
@@ -146,13 +145,13 @@ public final class NetherPortals {
 		BoundingBox whole = link.exitAxis() == Direction.Axis.X ? inside.inflatedBy(1, 1, 0) : inside.inflatedBy(0, 1, 1);
 
 		for (BlockPos pos : BlockPos.betweenClosed(min(whole), max(whole))) {
-			boolean keep = !inside.isInside(pos) && PortalShape.FRAME.test(level.getBlockState(pos));
+			boolean keep = !inside.isInside(pos) && Versioned.isPortalFrame(level, pos);
 			if (!keep) {
 				level.destroyBlock(pos, true);
 			}
 		}
 		for (BlockPos pos : BlockPos.betweenClosed(min(whole), max(whole))) {
-			if (!inside.isInside(pos) && !PortalShape.FRAME.test(level.getBlockState(pos))) {
+			if (!inside.isInside(pos) && !Versioned.isPortalFrame(level, pos)) {
 				level.setBlockAndUpdate(pos, Blocks.OBSIDIAN.defaultBlockState());
 			}
 		}
@@ -183,7 +182,7 @@ public final class NetherPortals {
 	/** Whether this is a ruined portal's original frame. Those not from the game itself count as a whole. */
 	private static boolean isRuinedPortal(ServerLevel level, BoundingBox portal) {
 		BlockPos corner = min(portal);
-		StructureStart ruin = level.structureManager().getStructureWithPieceAt(corner, StructureTags.RUINED_PORTAL);
+		StructureStart ruin = Versioned.ruinedPortalAt(level, corner);
 		if (ruin == null) {
 			return false;
 		}

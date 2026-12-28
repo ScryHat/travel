@@ -46,7 +46,6 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -393,7 +392,7 @@ public class NetherPortalGameTests {
 	public void originalFrames(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		BlockPos origin = helper.absolutePos(BlockPos.ZERO).above(60);
-		List<Identifier> designs = level.getStructureTemplateManager().listTemplates()
+		List<Identifier> designs = VersionedTests.templates(level).listTemplates()
 				.filter(id -> id.getNamespace().equals("minecraft") && id.getPath().startsWith("ruined_portal/")).distinct().toList();
 		helper.assertValueEqual(designs.size(), 13, "ruined portal designs");
 		for (Identifier design : designs) {
@@ -449,15 +448,10 @@ public class NetherPortalGameTests {
 		Holder<Structure> structure = nether.registryAccess().lookupOrThrow(Registries.STRUCTURE)
 				.getOrThrow(BuiltinStructures.RUINED_PORTAL_NETHER);
 		ChunkPos chunk = ChunkPos.containing(netherPos(helper, 4000));
-		var chunks = nether.getChunkSource();
-		StructureStart start = structure.value().generate(structure, nether.dimension(), nether.registryAccess(),
-				chunks.getGenerator(), chunks.getGenerator().getBiomeSource(),
-				chunks.randomState().createClimateSampler(SamplerContext.builder().enableCaches().build()),
-				chunks.randomState(), nether.getStructureTemplateManager(), helper.getLevel().getRandom().nextLong(), chunk,
-				nether, biome -> true);
+		StructureStart start = VersionedTests.generate(nether, structure, helper.getLevel().getRandom().nextLong(), chunk);
 		RuinedPortalPiece piece = (RuinedPortalPiece) start.getPieces().getFirst();
 		piece.getBoundingBox().intersectingChunks().forEach(near -> nether.getChunk(near.x(), near.z()));
-		start.placeInChunk(nether, nether.structureManager(), chunks.getGenerator(), nether.getRandom(),
+		start.placeInChunk(nether, nether.structureManager(), nether.getChunkSource().getGenerator(), nether.getRandom(),
 				piece.getBoundingBox(), chunk);
 		addRuin(nether, piece);
 		BoundingBox frame = RuinedPortalFrames.of(piece).getFirst();
@@ -498,8 +492,8 @@ public class NetherPortalGameTests {
 	}
 
 	private static RuinedPortalPiece piece(ServerLevel level, Identifier design, BlockPos pos, Rotation rotation, Mirror mirror) {
-		StructureTemplate template = level.getStructureTemplateManager().getOrEmpty(design);
-		return new RuinedPortalPiece(level.registryAccess(), level.getStructureTemplateManager(), pos,
+		StructureTemplate template = VersionedTests.template(level, design);
+		return new RuinedPortalPiece(level.registryAccess(), VersionedTests.templates(level), pos,
 				RuinedPortalPiece.VerticalPlacement.ON_LAND_SURFACE,
 				new RuinedPortalPiece.Properties(false, 0, false, false, false, false), design, template, rotation, mirror,
 				new BlockPos(template.getSize().getX() / 2, 0, template.getSize().getZ() / 2));
