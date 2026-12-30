@@ -1,0 +1,19 @@
+name: Travel release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/travel.yml
+
+  publish:
+    needs: checks
+    if: github.repository == 'ScryHat/travel' && !github.event.deleted
+    permissions:
+      contents: write
+    uses: ScryHat/scryhat-mc-mods/.github/workflows/publish-mod.yml@a2a37050120c1d9899409e52a5f5f55d3695a6cb

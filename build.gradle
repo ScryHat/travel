@@ -79,7 +79,7 @@ ext.releaseName = { String loader ->
 	"${rootProject.mod_id}_${rootProject.minecraft_version}_${loader}_${rootProject.mod_version}"
 }
 
-// The two jars that ship, staged in build/release/<minecraft version> for CI to check and publish (.github/catalog.py).
+// The two jars that ship, staged in build/release/<minecraft version> for CI and the shared publisher.
 tasks.register('releaseJars', Sync) {
 	into layout.buildDirectory.dir("release/${minecraft_version}")
 	for (loader in ['fabric', 'neoforge']) {

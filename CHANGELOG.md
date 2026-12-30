@@ -1,7 +1,6 @@
 # Travel releases
 
-Each release needs a `## <version>` section here before it is published: CI copies it into the
-changelog in scryhat-mc-mods. Newest first.
+Historical release notes, newest first. New releases use `release.json` as described in [Releasing](README.md#releasing).
 
 ## 0.2.3
 
