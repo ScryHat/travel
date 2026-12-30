@@ -47,7 +47,7 @@ class CatalogTest(unittest.TestCase):
         (self.mod / "mod.json").write_text(json.dumps({"name": "Travel", "requirements": {"1.0": {}}}))
         self.assertFalse(catalog.published(self.root, self.props, self.jars))
 
-        catalog.publish(self.root, self.props, self.jars)
+        catalog.publish(self.root, self.props, self.jars, "Fixture notes")
         self.assertTrue(catalog.published(self.root, self.props, self.jars))
         overview = (self.mod / "README.md").read_text()
         self.assertIn("Hand-written text that must survive.", overview)
@@ -63,6 +63,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(site.get("worksOn", {}).get(self.mc, []), catalog.patches(self.props))
         details = (self.mod / self.mc / "README.md").read_text()
         self.assertIn(f"### {self.version} (", details)
+        self.assertIn("Fixture notes", details)
         self.assertIn(f"Works on Minecraft {catalog.supported(self.props)}.", details)
         self.assertIn(f"| NeoForge | {self.props['neoforge_version']} or newer", details)
         for jar in self.jars:
@@ -71,19 +72,19 @@ class CatalogTest(unittest.TestCase):
             self.assertIn(f"[{jar.name}]({jar.name})", details)
 
     def test_new_catalog_repeat_and_refuse(self):
-        catalog.publish(self.root, self.props, self.jars)
+        catalog.publish(self.root, self.props, self.jars, "Fixture notes")
         overview = (self.mod / "README.md").read_text()
         self.assertIn(f"| {self.mc} | {self.version} (latest) |", overview)
 
         before = self.snapshot()
-        catalog.publish(self.root, self.props, self.jars)
+        catalog.publish(self.root, self.props, self.jars, "Fixture notes")
         self.assertEqual(self.snapshot(), before, "publishing the same build twice must change nothing")
 
         (self.mod / self.mc / self.jars[-1].name).write_bytes(b"a different build")
         before = self.snapshot()
         self.assertTrue(catalog.published(self.root, self.props, self.jars))
         with self.assertRaisesRegex(SystemExit, "Bump mod_version"):
-            catalog.publish(self.root, self.props, self.jars)
+            catalog.publish(self.root, self.props, self.jars, "Fixture notes")
         self.assertEqual(self.snapshot(), before)
 
     def test_patches(self):
@@ -97,7 +98,7 @@ class CatalogTest(unittest.TestCase):
     def test_every_minecraft_version(self):
         for release in self.releases:
             self.assertFalse(catalog.published(self.root, *release))
-            catalog.publish(self.root, *release)
+            catalog.publish(self.root, *release, "Fixture notes")
         versions = catalog.minecraft_versions()
         overview = (self.mod / "README.md").read_text()
         self.assertEqual(overview.count(f"| {self.version} (latest) |"), len(versions))
