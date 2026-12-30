@@ -10,7 +10,7 @@ displayName = "Travel"
 authors = "ScryHat"
 displayURL = "https://github.com/ScryHat/travel"
 description = '''
-Reworks how players travel, with a game rule for each change.
+Reworks how players travel: limits as game rules, and paths that make players faster.
 '''
 
 [[mixins]]

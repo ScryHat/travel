@@ -3,8 +3,8 @@
 A Minecraft mod (26.1 to 26.4, patches included) for **Fabric** and **NeoForge**, built from one codebase with
 [Architectury](https://docs.architectury.dev/) (build tooling only: players don't need Architectury API).
 
-It reworks how players travel. Every change is a game rule, whether it limits a way of getting around or adds a new
-one. So far they are all limits.
+It reworks how players travel. Limits on a way of getting around are game rules. Paths, which make players faster, are
+set up with a command.
 
 ## What it changes
 By default, Elytra can't be boosted with firework rockets. Each way to speed up Elytra flight is a game rule, set per
@@ -25,6 +25,23 @@ Nether portals can only be lit by repairing ruined portals, and their exits neve
 
 The first time each ruined portal is lit, it opens with harmless lightning, soul flames and a burst from the portal.
 
+### Paths
+Players can walk faster on blocks you choose. No block is faster by default. Operators choose them with a command, and
+the settings are saved with the world:
+
+| Command | What it does |
+|---|---|
+| `/travel path set <block> <percent>` | Players walk this much faster on the block, from 1 to 1000 percent. For example, `/travel path set minecraft:dirt_path 50` makes them 1.5 times as fast. Each block has its own percentage. |
+| `/travel path delay <block> <seconds>` | How long players have to be on the block before they get faster, from 0 (the default) to 3600. Time in a jump counts. |
+| `/travel path duration <block> <seconds>` | How long players stay that fast after leaving the block, from 0 (the default) to 3600. Coming back within that time renews it without the delay. |
+| `/travel path remove <block>` | Players walk at normal speed on the block again. |
+| `/travel path list` | Shows all blocks that are faster, by how much, and their times. |
+
+What counts is the block under the player's feet, including thin ones like carpets, but not ones they walk through, like
+rails. If several blocks speed a player up at once, the fastest counts. Sprinting and potions of Swiftness get that much faster too. Like with Swiftness, the field of view widens. Mobs
+and mounts aren't affected.
+
+### Who needs the mod
 Players need the mod on their client too. On Fabric they can't join without it: Fabric turns away clients that don't know
 a game rule the server has. On NeoForge they can, but the server can't stop an unmodded client from using riptide.
 
@@ -53,7 +70,7 @@ for each version (`Versioned`, `VersionedTests`).
 ./gradlew :neoforge:runClient  # ... or on NeoForge
 ./gradlew :fabric:runServer    # dedicated dev server (also :neoforge:runServer)
 ./gradlew :fabric:runGametest  # headless check that the mod loads and its game tests pass
-./gradlew :fabric:runClientGametest  # opens a client to check it receives the server's game rules
+./gradlew :fabric:runClientGametest  # opens a client to check game rules and walking speeds in it
 ```
 
 Add `-Pwith_better_horses` to any of the run commands to load Icy's Better Horses too.
