@@ -2,6 +2,7 @@ package com.scryhat.travel;
 
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.BoolArgumentType;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -64,6 +65,15 @@ final class Versioned {
 
 	static int wholeNumber(CommandContext<CommandSourceStack> context, String name) {
 		return IntegerArgumentType.getInteger(context, name);
+	}
+
+	/** Numbers in this range, as a command argument. */
+	static ArgumentType<Double> number(double min, double max) {
+		return DoubleArgumentType.doubleArg(min, max);
+	}
+
+	static double number(CommandContext<CommandSourceStack> context, String name) {
+		return DoubleArgumentType.getDouble(context, name);
 	}
 
 	/** A block without properties, as a command argument. */

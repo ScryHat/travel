@@ -13,6 +13,7 @@ import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.DoubleArgument;
 import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
@@ -65,6 +66,15 @@ final class Versioned {
 
 	static int wholeNumber(CommandContext<CommandSourceStack> context, String name) {
 		return IntegerArgument.getInteger(context, name);
+	}
+
+	/** Numbers in this range, as a command argument. */
+	static ArgumentType<Double> number(double min, double max) {
+		return DoubleArgument.doubleArg(min, max);
+	}
+
+	static double number(CommandContext<CommandSourceStack> context, String name) {
+		return DoubleArgument.getDouble(context, name);
 	}
 
 	/** A block without properties, as a command argument. */

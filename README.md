@@ -32,11 +32,13 @@ the settings are saved with the world:
 | Command | What it does |
 |---|---|
 | `/travel path set <block> <percent>` | Players walk this much faster on the block, from 1 to 1000 percent. For example, `/travel path set minecraft:dirt_path 50` makes them 1.5 times as fast. Each block has its own percentage. |
+| `/travel path delay <block> <seconds>` | How long players have to be on the block before they get faster, from 0 (the default) to 3600. Time in a jump counts. |
+| `/travel path duration <block> <seconds>` | How long players stay that fast after leaving the block, from 0 (the default) to 3600. Coming back within that time renews it without the delay. |
 | `/travel path remove <block>` | Players walk at normal speed on the block again. |
-| `/travel path list` | Shows all blocks that are faster, and by how much. |
+| `/travel path list` | Shows all blocks that are faster, by how much, and their times. |
 
 What counts is the block under the player's feet, including thin ones like carpets, but not ones they walk through, like
-rails. Sprinting and potions of Swiftness get that much faster too. Like with Swiftness, the field of view widens. Mobs
+rails. If several blocks speed a player up at once, the fastest counts. Sprinting and potions of Swiftness get that much faster too. Like with Swiftness, the field of view widens. Mobs
 and mounts aren't affected.
 
 ### Who needs the mod

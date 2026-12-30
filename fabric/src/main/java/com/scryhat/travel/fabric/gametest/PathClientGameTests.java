@@ -22,6 +22,14 @@ public class PathClientGameTests implements FabricClientGameTest {
 			context.takeScreenshot("path-speed");
 			world.getServer().runCommand("travel path remove minecraft:gravel");
 			expect("gravel after removing it", walk(context, world, "minecraft:gravel") / normal, 1);
+
+			// Longer than the walk that is measured, and then shorter.
+			world.getServer().runCommand("travel path delay minecraft:dirt_path 10");
+			expect("dirt path during the delay", walk(context, world, "minecraft:dirt_path") / normal, 1);
+			world.getServer().runCommand("travel path delay minecraft:dirt_path 0.5");
+			world.getServer().runCommand("travel path duration minecraft:dirt_path 10");
+			expect("dirt path after the delay", walk(context, world, "minecraft:dirt_path") / normal, 1.5);
+			expect("stone after leaving the path", walk(context, world, "minecraft:stone") / normal, 1.5);
 		}
 	}
 
