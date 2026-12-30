@@ -9,6 +9,7 @@
 		"PortalShapeAccessor",
 		"PortalShapeMixin",
 		"ServerLevelMixin",
+		"ServerPlayerMixin",
 		"TemplateStructurePieceAccessor",
 		"TridentItemMixin",
 		"WindChargeItemMixin"

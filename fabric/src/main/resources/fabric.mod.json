@@ -3,7 +3,7 @@
 	"id": "travel",
 	"version": "${version}",
 	"name": "Travel",
-	"description": "Reworks how players travel, with a game rule for each change.",
+	"description": "Reworks how players travel: limits as game rules, and paths that make players faster.",
 	"authors": [
 		"ScryHat"
 	],
@@ -23,10 +23,12 @@
 		"fabric-gametest": [
 			"com.scryhat.travel.fabric.gametest.LoadGameTests",
 			"com.scryhat.travel.fabric.gametest.ElytraGameTests",
-			"com.scryhat.travel.fabric.gametest.NetherPortalGameTests"
+			"com.scryhat.travel.fabric.gametest.NetherPortalGameTests",
+			"com.scryhat.travel.fabric.gametest.PathGameTests"
 		],
 		"fabric-client-gametest": [
-			"com.scryhat.travel.fabric.gametest.ElytraClientGameTests"
+			"com.scryhat.travel.fabric.gametest.ElytraClientGameTests",
+			"com.scryhat.travel.fabric.gametest.PathClientGameTests"
 		]
 	},
 	"mixins": [

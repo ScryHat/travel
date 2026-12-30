@@ -3,12 +3,14 @@ package com.scryhat.travel.neoforge;
 import com.scryhat.travel.ElytraRules;
 import com.scryhat.travel.ElytraRulesPayload;
 import com.scryhat.travel.NetherPortals;
+import com.scryhat.travel.PathCommand;
 import com.scryhat.travel.Travel;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -24,6 +26,8 @@ public final class TravelNeoForge {
 					ElytraRules.register(helper::register);
 					NetherPortals.register(helper::register);
 				}));
+		NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) ->
+				PathCommand.register(event.getDispatcher(), event.getBuildContext()));
 
 		// Optional, like on Fabric: a client or server without the mod can still connect.
 		modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1").optional()

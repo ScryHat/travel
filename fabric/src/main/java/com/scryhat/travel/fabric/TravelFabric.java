@@ -3,8 +3,10 @@ package com.scryhat.travel.fabric;
 import com.scryhat.travel.ElytraRules;
 import com.scryhat.travel.ElytraRulesPayload;
 import com.scryhat.travel.NetherPortals;
+import com.scryhat.travel.PathCommand;
 import com.scryhat.travel.Travel;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -20,6 +22,8 @@ public final class TravelFabric implements ModInitializer {
 		Travel.init();
 		ElytraRules.register(TravelFabric::register);
 		NetherPortals.register(TravelFabric::register);
+		CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) ->
+				PathCommand.register(dispatcher, context));
 
 		PayloadTypeRegistry.clientboundPlay().register(ElytraRulesPayload.TYPE, ElytraRulesPayload.CODEC);
 		ElytraRules.setSender((player, payload) -> {
